@@ -47,6 +47,30 @@ Summary: Projets de recherche par axe, essais cliniques, publications, appels à
 *A venir.*
 # Appels à projets & à candidatures
 
+## Labellisation d'intergroupes coopérateurs français de dimension internationale en cancérologie 2027-2031 
+
+ℹ️ L’INCa lance une nouvelle campagne de labellisation destinée aux groupes coopérateurs en cancérologie souhaitant se regrouper en intergroupes, ainsi qu’aux intergroupes déjà constitués.    
+Cette campagne s’inscrit dans le cadre de la stratégie décennale de lutte contre les cancers et contribue à la mise en œuvre de sa feuille de route 2026-2030. Elle vise à renforcer les collaborations entre groupes coopérateurs, à développer leurs capacités de conception et de conduite d’essais cliniques et de recherche translationnelle, à accroître le nombre de patients inclus dans les essais cliniques et à renforcer le rayonnement international de la recherche clinique française.   
+   
+✅ Les projets candidats devront s’inscrire dans les six axes stratégiques définis par l’Institut, en cohérence avec les priorités de la feuille de route :   
+
+- Séquelles et désescalade thérapeutique ;    
+- Cancers de mauvais pronostic ;   
+- Équité d’accès et inclusion des populations sous-représentées ;   
+- Innovations méthodologiques et données ;   
+- Rayonnement européen et international ;   
+- Prévention primaire, secondaire et tertiaire des cancers.   
+   
+✒️ Qui peut candidater ? L’AAC s’adresse :    
+   
+- aux groupes coopérateurs disposant chacun d’une structure juridique propre et se regroupant pour porter une candidature commune ;   
+- aux intergroupes coopérateurs déjà constitués en structure juridique propre.   
+Les intergroupes déjà labellisés comme les groupes émergents peuvent candidater. Les intergroupes en cours de constitution sont également invités à présenter leur projet, en justifiant d’une trajectoire crédible pour atteindre les objectifs attendus.   
+   
+📅 Date limite de soumission : **19 janvier 2027 à 16 h**.   
+🔗[Consulter l’AAC et les modalités de candidature](https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/igc27-31)   
+   
+
 ## Ouverture de l'appel à projets PHRC-K 2026-2027, Recherche clinique en cancérologie   
 
 L'Institut national du cancer lance l'appel à projets **PHRC-K 2026-2027**, dans le cadre du Programme hospitalier de recherche clinique en cancérologie.   
