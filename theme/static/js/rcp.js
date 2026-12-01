@@ -220,10 +220,10 @@
   function renderResults() {
     var centres = state.mode === 'centres';
     var groups = centres ? groupByCentre(current) : null;
-    var n = centres ? groups.length : current.length;
+    var n = centres ? distinctCentres(current) : current.length;
 
     els.count.textContent = centres
-      ? n + ' centre' + (n > 1 ? 's' : '') + ' expert' + (n > 1 ? 's' : '') + ' (par axe)'
+      ? n + ' centre' + (n > 1 ? 's' : '') + ' expert' + (n > 1 ? 's' : '')
       : n + ' RCP trouvée' + (n > 1 ? 's' : '');
 
     if (!n) {
