@@ -8,9 +8,10 @@
   'use strict';
 
   var AXES = {
-    foie: 'Foie & voies biliaires',
     pancreas: 'Pancréas',
-    oesogastrique: 'Œsophage & jonction'
+    oesogastrique: 'Œsophage & Estomac',
+    foie: 'Foie & voies biliaires',
+
   };
   var AXCOLOR = {
     foie: 'var(--axis-foie)',
@@ -18,6 +19,8 @@
     oesogastrique: 'var(--axis-gastric)'
   };
   var AXCLASS = { foie: 'mk-foie', pancreas: 'mk-pancreas', oesogastrique: 'mk-gastric' };
+  // Ordre d'affichage des axes dans le filtre (clés du JSON).
+  var AXE_ORDER = ['pancreas', 'oesogastrique', 'foie'];
 
   // Fond volontairement plat — ni routes secondaires ni hydrographie : les
   // marqueurs colorés par axe doivent rester l'information dominante.
@@ -32,11 +35,11 @@
     ' — sources : Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 
   var ALL = [], VOCAB = {}, fuse = null, current = [];
-  var state = { q: '', axe: [], region: [], jour: [], plateaux: [], sos: [], visio: false, sel: null };
+  var state = { q: '', axe: [], region: [], jour: [], plateaux: [], sos: [], visio: false, sel: null, mode: 'rcp' };
   var map = null, markerLayer = null, tileLayer = null, tab = 'map', restoring = false;
 
   var els = {};
-  ['q', 'go', 'filters', 'results', 'count', 'info-body', 'om-strip', 'om-title', 'reset', 'map']
+  ['q', 'go', 'filters', 'results', 'count', 'info-body', 'rcp-body', 'om-strip', 'om-title', 'reset', 'map']
     .forEach(function (id) { els[id] = document.getElementById(id); });
 
   /* ---------------- utilitaires ---------------- */
@@ -45,17 +48,34 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function arr(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
+  function norm(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function buildIndex(d) {
+    var id = [d.RCP_NOM, d.CENTRE_NOM, d.CENTRE_VILLE, d.CENTRE_REGION, AXES[d.AXE], d.MEDECIN_NOM];
+    var rest = [d.CENTRE_SERVICE, d.RCP_RESEAU].concat(arr(d.PLATEAUX), arr(d.SOS), arr(d.SOS_AUTRES));
+    d._idn = norm(id.join(' '));
+    d._idx = norm(id.concat(rest).join(' '));
+  }
   function axLabel(d) { return AXES[d.AXE] || d.AXE || 'Axe non renseigné'; }
   function axColor(d) { return AXCOLOR[d.AXE] || 'var(--brand)'; }
 
   /* ---------------- filtres ---------------- */
   var SHOW_MAX = 4;
 
+  function centreId(d) { return (d.CENTRE_NOM || '') + '|' + (d.CENTRE_VILLE || ''); }
+  function distinctCentres(list) {
+    var seen = {};
+    list.forEach(function (d) { seen[centreId(d)] = 1; });
+    return Object.keys(seen).length;
+  }
   function countSingle(key, value) {
-    return ALL.filter(function (d) { return d[key] === value; }).length;
+    return distinctCentres(ALL.filter(function (d) { return d[key] === value; }));
   }
   function countMulti(key, value) {
-    return ALL.filter(function (d) { return arr(d[key]).indexOf(value) >= 0; }).length;
+    return distinctCentres(ALL.filter(function (d) { return arr(d[key]).indexOf(value) >= 0; }));
   }
   function chk(group, value, label, n) {
     return '<label class="chk"><input type="checkbox" data-g="' + group + '" value="' + esc(value) + '" />' +
@@ -75,25 +95,29 @@
 
   function renderFilters() {
     var h = '';
-    h += grp('Axe', (VOCAB.axes || []).map(function (a) {
+    var axes = (VOCAB.axes || []).slice().sort(function (a, b) {
+      var ia = AXE_ORDER.indexOf(a), ib = AXE_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    h += grp('Axe', axes.map(function (a) {
       return chk('axe', a, AXES[a] || a, countSingle('AXE', a));
     }));
     h += grp('Région', (VOCAB.regions || []).map(function (r) {
       return chk('region', r, r, countSingle('CENTRE_REGION', r));
     }));
-    h += grp('Jour de la réunion', (VOCAB.jours || []).map(function (j) {
+    h += grp('Jour de la RCP', (VOCAB.jours || []).map(function (j) {
       return chk('jour', j, j, countSingle('RCP_JOUR', j));
     }));
+    h += '<div class="grp"><h4>Visioconférence</h4>' +
+      '<label class="chk"><input type="checkbox" data-g="visio" value="1" />' +
+      '<span>RCP accessible en visio</span><span class="cnt">' +
+      distinctCentres(ALL.filter(function (d) { return d.RCP_VISIO; })) + '</span></label></div>';
     h += grp('Plateaux techniques', (VOCAB.plateaux || []).map(function (p) {
       return chk('plateaux', p, p, countMulti('PLATEAUX', p));
     }));
     h += grp('Soins oncologiques de support', (VOCAB.sos || []).map(function (s) {
       return chk('sos', s, s, countMulti('SOS', s));
     }));
-    h += '<div class="grp"><h4>Visioconférence</h4>' +
-      '<label class="chk"><input type="checkbox" data-g="visio" value="1" />' +
-      '<span>RCP accessible en visio</span><span class="cnt">' +
-      ALL.filter(function (d) { return d.RCP_VISIO; }).length + '</span></label></div>';
     els.filters.innerHTML = h;
   }
 
@@ -137,27 +161,91 @@
 
   function runSearch() {
     state.q = els.q.value.trim();
-    var base;
-    if (state.q && fuse) {
-      base = fuse.search(state.q).map(function (r) { return r.item; });
-    } else {
-      base = ALL;
+    var base = ALL;
+    var tokens = norm(state.q).split(' ').filter(Boolean);
+    if (tokens.length) {
+      base = ALL.filter(function (d) {
+        return tokens.every(function (t) { return d._idx.indexOf(t) >= 0; });
+      });
+      // Les correspondances dans le nom, le centre ou la ville passent d'abord.
+      base.sort(function (a, b) {
+        function s(d) { return tokens.filter(function (t) { return d._idn.indexOf(t) >= 0; }).length; }
+        return s(b) - s(a);
+      });
+      // Rattrapage des fautes de frappe, seulement si rien ne correspond.
+      if (!base.length && fuse && norm(state.q).length >= 5) {
+        base = fuse.search(norm(state.q)).map(function (r) { return r.item; });
+      }
     }
     current = base.filter(passesFacets);
     if (state.sel && !current.some(function (d) { return d.id === state.sel; })) state.sel = null;
     renderResults();
     renderMarkers();
-    renderInfo();
+    renderDetail();
     syncHash();
+  }
+
+  /* ---------------- mode RCP / centres experts ---------------- */
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
+  function setMode(m) {
+    state.mode = m;
+    modeBtns.forEach(function (b) {
+      var on = b.dataset.mode === m;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setMode(b.dataset.mode);
+      runSearch();
+      fitToResults();
+    });
+  });
+
+  function centreKey(d) {
+    return (d.CENTRE_NOM || '') + '|' + (d.CENTRE_VILLE || '') + '|' + (d.AXE || '');
+  }
+  function groupByCentre(list) {
+    var g = {}, order = [];
+    list.forEach(function (d) {
+      var k = centreKey(d);
+      if (!g[k]) { g[k] = { key: k, items: [] }; order.push(k); }
+      g[k].items.push(d);
+    });
+    return order.map(function (k) { return g[k]; });
   }
 
   /* ---------------- résultats ---------------- */
   function renderResults() {
-    els.count.textContent = current.length + ' RCP trouvée' + (current.length > 1 ? 's' : '');
-    if (!current.length) {
-      els.results.innerHTML = '<div class="res-empty">Aucune RCP ne correspond à votre recherche.<br/>Essayez d\'élargir les filtres.</div>';
+    var centres = state.mode === 'centres';
+    var groups = centres ? groupByCentre(current) : null;
+    var n = centres ? groups.length : current.length;
+
+    els.count.textContent = centres
+      ? n + ' centre' + (n > 1 ? 's' : '') + ' expert' + (n > 1 ? 's' : '') + ' (par axe)'
+      : n + ' RCP trouvée' + (n > 1 ? 's' : '');
+
+    if (!n) {
+      els.results.innerHTML = '<div class="res-empty">Aucun résultat ne correspond à votre recherche.<br/>Essayez d\'élargir les filtres.</div>';
       return;
     }
+
+    if (centres) {
+      els.results.innerHTML = groups.map(function (g) {
+        var d = g.items[0];
+        var sel = g.items.some(function (x) { return x.id === state.sel; });
+        var meta = g.items.length + ' RCP';
+        return '<button class="res-item' + (sel ? ' sel' : '') + '" type="button"' +
+          ' data-id="' + esc(d.id) + '" style="--ac:' + axColor(d) + '">' +
+          '<span class="ax">' + esc(axLabel(d)) + '</span>' +
+          '<h4>' + esc(d.CENTRE_NOM) + '</h4>' +
+          '<div class="ctr">' + esc([d.CENTRE_VILLE, d.CENTRE_REGION].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="meta">' + esc(meta) + '</div></button>';
+      }).join('');
+      return;
+    }
+
     els.results.innerHTML = current.map(function (d) {
       var meta = [d.RCP_JOUR, d.RCP_HORAIRE, d.RCP_FREQUENCE].filter(Boolean).join(' · ');
       if (d.RCP_VISIO) meta += (meta ? ' · ' : '') + 'Visio';
@@ -179,8 +267,8 @@
     state.sel = (state.sel === id) ? null : id;
     renderResults();
     renderMarkers();
-    renderInfo();
-    if (state.sel && !keepTab) showTab('info');
+    renderDetail();
+    if (state.sel && !keepTab) showTab(tab === 'rcp' ? 'rcp' : 'info');
     syncHash();
   }
 
@@ -189,10 +277,9 @@
   function showTab(name) {
     tab = name;
     tabBtns.forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
-    document.getElementById('tab-map').classList.toggle('on', name === 'map');
-    document.getElementById('tab-info').classList.toggle('on', name === 'info');
-    // Leaflet ne connaît pas la taille d'un conteneur masqué : sans cet appel
-    // au retour sur l'onglet, les tuiles ne couvrent qu'une partie de la carte.
+    ['map', 'info', 'rcp'].forEach(function (n) {
+      document.getElementById('tab-' + n).classList.toggle('on', name === n);
+    });
     if (name === 'map' && map) { map.invalidateSize(); fitToResults(); }
   }
   tabBtns.forEach(function (b) {
@@ -221,39 +308,25 @@
     return '<ul class="plx">' + values.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul>';
   }
 
+  function findSel() {
+    return ALL.filter(function (x) { return x.id === state.sel; })[0];
+  }
+  var EMPTY = '<div class="info-empty">Sélectionnez une RCP dans la liste pour afficher ses informations détaillées.</div>';
+
+  /* Onglet « Informations » : centre + équipe + plateaux + SOS + conventions */
   function renderInfo() {
-    var d = ALL.filter(function (x) { return x.id === state.sel; })[0];
-    if (!d) {
-      els['info-body'].innerHTML = '<div class="info-empty">Sélectionnez une RCP dans la liste pour afficher ses informations détaillées.</div>';
-      return;
-    }
+    var d = findSel();
+    if (!d) { els['info-body'].innerHTML = EMPTY; return; }
+
     var tags = '';
     if (d.est_coordonnateur) tags += '<span class="tag">Centre coordonnateur</span>';
     if (d.est_referent) tags += '<span class="tag">Centre expert référent</span>';
-
-    var lieu = [esc(d.CENTRE_NOM), esc(d.CENTRE_VILLE)].filter(Boolean).join(' — ');
-    if (d.CENTRE_REGION) lieu += ' (' + esc(d.CENTRE_REGION) + ')';
+    var lieu = [d.CENTRE_VILLE, d.CENTRE_REGION].filter(Boolean).map(esc).join(' — ');
 
     els['info-body'].innerHTML = '<div class="info" style="--ac:' + axColor(d) + '">' +
       '<span class="ax">' + esc(axLabel(d)) + '</span>' +
-      '<h2>' + esc(d.RCP_NOM || 'RCP sans intitulé') + '</h2>' +
+      '<h2>' + esc(d.CENTRE_NOM) + '</h2>' +
       '<p class="sub">' + lieu + '</p>' + tags +
-
-      '<h3>Réunion</h3>' + kv([
-        ['Jour', esc(d.RCP_JOUR)],
-        ['Horaire', esc(d.RCP_HORAIRE)],
-        ['Fréquence', esc(d.RCP_FREQUENCE)],
-        ['Lieu', esc(d.RCP_LIEU)],
-        ['Visioconférence', d.RCP_VISIO ? 'Oui' : 'Non'],
-        ['Réseau', esc(d.RCP_RESEAU)]
-      ]) +
-
-      '<h3>Soumettre un dossier</h3>' + kv([
-        ['Modalités', esc(d.RCP_SOUMISSION)],
-        ['Assistante médico-administrative', esc(d.RCP_AMA_NOM)],
-        ['E-mail', mailBtn(d.RCP_AMA_EMAIL)],
-        ['Téléphone', telBtn(d.RCP_AMA_TEL)]
-      ]) +
 
       '<h3>Centre</h3>' + kv([
         ['Service', esc(d.CENTRE_SERVICE)],
@@ -281,28 +354,64 @@
       '</div>';
   }
 
-  els['info-body'].addEventListener('click', function (e) {
+  /* Onglet « RCP » : réunion + soumission d'un dossier */
+  function rcpBlock(d) {
+    return '<div class="info" style="--ac:' + axColor(d) + '">' +
+      '<span class="ax">' + esc(axLabel(d)) + '</span>' +
+      '<h2>' + esc(d.RCP_NOM || 'RCP sans intitulé') + '</h2>' +
+      '<p class="sub">' + esc(d.CENTRE_NOM) + '</p>' +
+
+      '<h3>Réunion</h3>' + kv([
+        ['Jour', esc(d.RCP_JOUR)],
+        ['Horaire', esc(d.RCP_HORAIRE)],
+        ['Fréquence', esc(d.RCP_FREQUENCE)],
+        ['Lieu', esc(d.RCP_LIEU)],
+        ['Visioconférence', d.RCP_VISIO ? 'Oui' : 'Non'],
+        ['Réseau', esc(d.RCP_RESEAU)]
+      ]) +
+
+      '<h3>Soumettre un dossier</h3>' + kv([
+        ['Modalités', esc(d.RCP_SOUMISSION)],
+        ['Assistante médico-administrative', esc(d.RCP_AMA_NOM)],
+        ['E-mail', mailBtn(d.RCP_AMA_EMAIL)],
+        ['Téléphone', telBtn(d.RCP_AMA_TEL)]
+      ]) +
+      '</div>';
+  }
+
+  function renderRcp() {
+    var d = findSel();
+    if (!d) { els['rcp-body'].innerHTML = EMPTY; return; }
+    // En mode « centres experts », on liste toutes les RCP du centre.
+    var list = state.mode === 'centres'
+      ? ALL.filter(function (x) { return centreKey(x) === centreKey(d); })
+      : [d];
+    els['rcp-body'].innerHTML = list.map(rcpBlock).join('');
+  }
+
+  function renderDetail() { renderInfo(); renderRcp(); }
+
+  function onReveal(e) {
     var b = e.target.closest('.reveal-btn');
     if (!b) return;
     var texte;
     try { texte = decodeURIComponent(escape(atob(b.dataset.b64))); }
     catch (err) { return; }
     var mail = b.dataset.kind === 'mail';
-    // Une cellule du classeur peut porter deux numéros séparés par « ; » : on
-    // rend chacun cliquable plutôt qu'un seul lien portant les deux.
     var valeurs = texte.split(';').map(function (v) { return v.trim(); }).filter(Boolean);
     if (!valeurs.length) return;
     var frag = document.createDocumentFragment();
     valeurs.forEach(function (v, i) {
       if (i) frag.appendChild(document.createTextNode(' · '));
       var a = document.createElement('a');
-      // tel: n'accepte ni espace ni séparateur, contrairement à l'affichage.
       a.href = mail ? 'mailto:' + v : 'tel:' + v.replace(/[^+0-9]/g, '');
       a.textContent = v;
       frag.appendChild(a);
     });
     b.replaceWith(frag);
-  });
+  }
+  els['info-body'].addEventListener('click', onReveal);
+  els['rcp-body'].addEventListener('click', onReveal);
 
   /* ---------------- carte ---------------- */
   function isDark() {
@@ -426,6 +535,7 @@
     if (state.q) p.set('q', state.q);
     LIST_KEYS.forEach(function (k) { state[k].forEach(function (v) { p.append(k, v); }); });
     if (state.visio) p.set('visio', '1');
+    if (state.mode !== 'rcp') p.set('mode', state.mode);
     if (state.sel) p.set('sel', state.sel);
     var h = p.toString();
     history.replaceState(null, '', h ? '#' + h : location.pathname);
@@ -441,6 +551,7 @@
     LIST_KEYS.forEach(function (k) { state[k] = p.getAll(k); });
     state.visio = p.get('visio') === '1';
     state.sel = p.get('sel') || null;
+    setMode(p.get('mode') === 'centres' ? 'centres' : 'rcp');
 
     els.filters.querySelectorAll('input[data-g]').forEach(function (i) {
       var g = i.dataset.g;
@@ -516,6 +627,7 @@
     .then(function (payload) {
       ALL = payload.rcp || [];
       VOCAB = payload.vocab || {};
+      ALL.forEach(buildIndex);
 
       // Les champs d'identité sont pondérés plus haut que les capacités : sans
       // cela un centre dont seul le SOS matche remonterait devant la RCP qui
@@ -534,7 +646,7 @@
           { name: 'SOS', weight: 1 },
           { name: 'SOS_AUTRES', weight: 1 }
         ],
-        threshold: 0.3,
+        threshold: 0.2,
         // Sans cela Fuse applique `distance: 100` et ignore en pratique toute
         // correspondance située au-delà d'une centaine de caractères, ce qui
         // arrive couramment sur CENTRE_SERVICE.
