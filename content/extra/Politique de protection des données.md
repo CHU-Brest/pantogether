@@ -5,7 +5,7 @@ Summary: Politique de protection des données à caractère personnel du site pa
 
 Le respect des libertés et droits fondamentaux et notamment la protection des données à caractère personnel constituent des valeurs que les membres du réseau s’attachent à défendre.   
 
-## 1. Resonsabilité de traitement
+## 1. Responsabilité de traitement
 
 Les données traitées dans le cadre du présent site pantogether.fr (ci-après "le Site") sont sous la responsabilité conjointe des membres du réseau avec la répartition suivante :    
 -	Sur la mise en place du site : CHU de Brest    
