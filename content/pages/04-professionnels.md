@@ -192,30 +192,17 @@ Lieu : **Paris**
 
 # Agenda Webinaires
 
-- **[Bimonthly Scientific Webinar](https://www.frap-network.or/Webinaires-bimensuels-FRAP-sur-le-cancer-du-pancreas?lang=en)** (Réseau FRAP)    
-Date : **23 Octobre 2026**   
-Horaire : **de 14h à 16h**   
-Sujet : **Comprehensive overview of current single cell approaches: technologies, available platforms, applications, analysis challenges, and real-world feedback**
-{: .poster }
-
-- **[Bimonthly Scientific Webinar](https://www.frap-network.org/Webinaires-bimensuels-FRAP-sur-le-cancer-du-pancreas?lang=en)** (Réseau FRAP)    
-Date : **28 Octobre 2026**   
-Horaire : **13h**   
-Sujet : **Modelling and targeting Double strand breaks repair deficient PDAC**
-{: .poster }
-
-- **[Bimonthly Scientific Webinar](https://frap.anamorphik.com/)** (Réseau FRAP)    
-Date : **09 Novembre 2026**   
-Horaire : **de 17h à 18h30**   
-Sujet : **Inhibiteurs de KRAS dans le cancer du pancréas**
-{: .poster }
-
 - **[Bimonthly Scientific Webinar](https://www.frap-network.org/Webinaires-Scientifiques-Bimensuels-FRAP-TBD-99)** (Réseau FRAP)    
 Date : **25 Novembre 2026**   
 Horaire : **13h**   
 Sujet : **PEPR Light-Matter Interaction, a photodynamic therapy to address the challenge of treating pancreatic cancer**
 {: .poster }
 
+- **[Bimonthly Scientific Webinar](https://www.frap-network.org/Webinaires-Scientifiques-Bimensuels-FRAP-Julien-Gondin-Entrainement-par)** (Réseau FRAP)    
+Date : **09 Décembre 2026**   
+Horaire : **13h**   
+Sujet : **Neuromuscular electrical stimulation training to counteract cancer cachexia: evidence from preclinical models**
+{: .poster }
 
 # Agenda Formations
 *A venir*

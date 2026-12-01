@@ -47,6 +47,33 @@ Summary: Projets de recherche par axe, essais cliniques, publications, appels à
 *A venir.*
 # Appels à projets & à candidatures
 
+## Appel à projets pour faire avancer la recherche sur les maladies biliaires
+
+ℹ️ Grâce à une donation de la famille et des proches de Mme Nadège Kaïna, l’association ACABi lance un appel à projets destiné à soutenir la recherche sur les pathologies et les tumeurs des voies biliaires.   
+À travers cette initiative, [ACABi](https://www.cancer-voies-biliaires.fr/accueil-acabi/) et les proches de Mme Kaïna souhaitent faire vivre sa mémoire en soutenant une recherche collaborative, humaine et au plus près des besoins des patients.   
+   
+Cet appel vise à financer des projets ayant un impact direct sur le diagnostic, la prise en charge et l’accompagnement des patients.   
+
+✅  Les projets attendus doivent s'inscrire dans un ou plusieurs des axes prioritaires suivants :   
+   
+- **Errance et difficultés diagnostiques** chez les patients atteints de **cholangite sclérosante primitive (CSP)**, en particulier dans les phases de diagnostic et de suivi de la maladie ;   
+- **Dépistage précoce du cholangiocarcinome**, notamment par des approches innovantes ou via la stratification de patients à risque ;    
+- **Parcours de soins et prise en charge globale** des patients atteints de **tumeurs biliaires avancées**, avec une focalisation sur la dénutrition, la fragilité et les facteurs de vulnérabilité médico-psychosociaux ;    
+- **Accompagnement individualisé et soins de support** tout au long de l’évolution de la maladie, incluant la coordination pluridisciplinaire, le soutien aux aidants, la qualité de vie et la fin de vie.   
+
+✒️ Eligibilité :    
+   
+- Projets portés par des équipes hospitalières ou hospitalo-universitaires, de recherche clinique ou translationnelle ;
+- Inclusion obligatoire d’un porteur principal affilié à une structure publique de recherche (CHU, université, INSERM, etc.) ;   
+- Dossier comprenant :   
+
+    - un protocole de recherche structurant (objectifs, méthodes, échéancier) ;
+    - un budget prévisionnel justifié.
+
+
+📅 Date limite de soumission : **20 décembre 2026**.   
+🔗[Consulter l’AAC et les modalités de candidature](https://www.cancer-voies-biliaires.fr/appel-a-projets-en-memoire-de-mme-nadege-kaina/)   
+
 ## Labellisation d'intergroupes coopérateurs français de dimension internationale en cancérologie 2027-2031 
 
 ℹ️ L’INCa lance une nouvelle campagne de labellisation destinée aux groupes coopérateurs en cancérologie souhaitant se regrouper en intergroupes, ainsi qu’aux intergroupes déjà constitués.    
