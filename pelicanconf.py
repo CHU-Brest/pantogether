@@ -4,7 +4,7 @@ SITE_DESCRIPTION = "Réseau national de recherche clinique dédié aux cancers d
 
 # Bandeau fin affiché au-dessus de l'en-tête, sur toutes les pages.
 # Mettre à None (ou "") pour le retirer ; surchargeable dans publishconf.py.
-SITE_BANNER = "Site en construction"
+SITE_BANNER = ""
 
 SITEURL = ""
 
