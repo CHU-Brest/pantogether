@@ -109,6 +109,23 @@
 .tab-panel.on { display: flex; flex-direction: column; }
 .tab-panel > div { flex: 1; min-height: 0; }
 
+/* ---------- bascule RCP / centres experts ---------- */
+.modes {
+  display: flex; gap: 6px; padding: 12px 20px;
+  border-bottom: 1px solid var(--line); flex: 0 0 auto;
+}
+.mode-btn {
+  flex: 1; background: none; border: 1px solid var(--line);
+  font-family: inherit; font-size: 12.5px; font-weight: 700;
+  color: var(--muted); padding: 8px 10px; border-radius: var(--r-sm);
+  cursor: pointer; line-height: 1.25;
+}
+.mode-btn:hover { color: var(--ink); border-color: var(--faint); }
+.mode-btn.on { background: var(--bar); border-color: var(--bar); color: var(--bar-ink); }
+
+/* Bloc RCP dans l'onglet « RCP » (plusieurs RCP possibles par centre). */
+.info + .info { border-top: 1px solid var(--line); }
+
 /* ---------- carte ---------- */
 #map-wrap { padding: 18px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
 #map { flex: 1; min-height: 260px; border-radius: var(--r-md); border: 1px solid var(--line); }
