@@ -148,40 +148,16 @@ Ces documents sont sous format word et comportent des macros pour un affichage c
 
 
 # Agenda Congrès
-- **[ILCA Annual Conference](https://ilcalive.org/annual-conference-2026/)**   
-Date : **03-05 Septembre 2026**   
-Lieu : **Bruxelles, Belgique**   
-[![ILCA Annual Conference — 3-5 septembre 2026, Bruxelles](/images/ILCA2026.png)](/images/ILCA2026.png){: .poster }   
-
-- **[99ème Journées Scientifiques de l'AFEF](https://www.congres-afef.com/)**   
-Date : **07-09 Octobre 2026**   
-Lieu : **Strasbourg**   
-[![99èmes Journées scientifiques de l’AFEF — 7-9 octobre 2026, Strasbourg](/images/AFEF2026.png)](/images/AFEF2026.png){: .poster }   
-
-- **[Journée d'Oncologie Digestive des Hospices Civils de Lyon](https://www.congres-jod.org/)**   
-Date : **09 Octobre 2026**   
-Lieu : **Lyon**   
-[![Journée d’oncologie digestive des Hospices civils de Lyon — 9 octobre 2026](/images/JOD2026.png)](/images/JOD2026.png){: .poster }   
-   
-- **[Congrès national des Soins Oncologiques de Support](https://www.congres-afsos.com/inscriptions/)**   
-Date : **14-16 Octobre 2026**   
-Lieu : **Lille et en distanciel**   
-[![Congrès national des soins oncologiques de support — 14-16 octobre 2026, Lille](/images/AFSOS2026.png)](/images/AFSOS2026.png){: .poster }   
-   
-- **[Congrès National des Réseaux de Cancérologie](https://congres-reseaux-cancerologie.fr/)**   
-Date : **19-20 Novembre 2026**   
-Lieu : **Lyon**   
-[![Congrès national des réseaux de cancérologie — 19-20 novembre 2026, Lyon](/images/CNRC2026.png)](/images/CNRC2026.png){: .poster }    
-   
-- **[Journée scientifique Oncologie digestive](https://www.oncobretagne.fr/agenda/journee-scientifique-oncologie-digestive/)**   
-Date : **27 Novembre 2026**   
-Lieu : **Lorient**    
-[![Journée scientifique Oncologie digestive — 27 novembre 2026, Lorient](/images/Oncobretagne271126.png)](/images/Oncobretagne271126.png){: .poster }
 
 - **[EASL Liver Cancer Summit 2027](https://easl.eu/event/liver-cancer-summit-2026/)**   
 Date : **14-16 Janvier 2027**   
 Lieu : **Valence, Espagne**   
 [![EASL Liver Cancer Summit 2027 — 14-16 janvier 2027, Valence](/images/EASL2027.png)](/images/EASL2027.png){: .poster }   
+
+- **[Journée ACABi 2027](https://www.cancer-voies-biliaires.fr/journees-acabi-2027/)**   
+Date : **03 Février 2027**   
+Lieu : **Hôpital Paul-Brousse (AP-HP), Villejuif**   
+[![Journée ACABi 2027](/images/Journée ACABi 2027.png)](/images/Journée ACABi 2027.png){: .poster }   
    
 - **[Journées Francophones d'Hépato-Gastroentérologie et d'Oncologie Digestive](https://www.jfhod.com/sites/www.jfhod.com/files/2026-07/JFHOD2027_Programme%20pre%CC%81liminaire.pdf)**   
 Date : **11-14 Mars 2027**   
