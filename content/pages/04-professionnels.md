@@ -84,8 +84,8 @@ Version : 17/05/2024
 )   
 ### Œso-gastrique
 - **Cancer de l’œsophage et jonction œso-gastrique**   
-Version : 07/07/2023   
-[Accéder au document](https://www.snfge.org/sites/www.snfge.org/files/tncd/2025-09/tncd_chap-01-cancer_oesophage_et_jog_2023-07-07_v2_0.pdf)   
+Version : 10/11/2026   
+[Accéder au document](https://www.snfge.org/sites/www.snfge.org/files/tncd/2026-12/tncd_chap-01-cancer%20oesophage_2026-11-10.pdf)   
 - **Cancer de l’estomac**   
 Version : 22/04/2026   
 [Accéder au document](https://www.snfge.org/sites/www.snfge.org/files/tncd/2026-05/tncd_chap-02-cancer-estomac_2026-04-22.pdf)
