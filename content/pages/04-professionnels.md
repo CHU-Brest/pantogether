@@ -164,6 +164,10 @@ Date : **11-14 Mars 2027**
 Lieu : **Paris**   
 [![JFHOD 2027 — 11-14 mars 2027, Paris](/images/JFHOD2027.png)](/images/JFHOD2027.png){: .poster }   
 
+- **[Journée régionale Onco Bretagne : Soins palliatifs précoces en cancérologie](https://www.oncobretagne.fr/agenda/journee-regionale-soins-palliatifs-precoces-en-cancerologie/)**   
+Date : **09 Avril 2027**   
+Lieu : **Vannes**   
+[![OncoBretagne 2027 — 09 avril 2027, Vannes](/images/oncobretagne052027.png)](/images/oncobretagne052027.png){: .poster }   
 
 
 # Agenda Webinaires
